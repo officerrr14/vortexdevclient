@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polytoria Forum</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #f8fafc;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .fire-icon {
+            width: 20px;
+            height: 20px;
+            background: #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .fire-icon::before {
+            content: '🔥';
+            font-size: 14px;
+        }
+
+        .money-icon {
+            width: 20px;
+            height: 16px;
+            background: #27ae60;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            position: relative;
+        }
+
+        .money-icon::before {
+            content: '💰';
+            font-size: 14px;
+        }
+
+        .notification-icon {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            background: #555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .notification-icon::before {
+            content: '💡';
+            font-size: 16px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #2d2d2d;
+        }
+
+        .menu-btn {
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: 1px solid #555;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 3px;
+            transition: all 0.2s;
+        }
+
+        .menu-btn:hover {
+            background: #3a3a3a;
+        }
+
+        .menu-btn span {
+            width: 18px;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8fafc;
+        }
+
+        .spacer {
+            height: 100px;
+            background: #1e1e1e;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #6366f1 0%, #3b82f6 30%, #06b6d4 60%, #10b981 100%);
+            padding: 30px 20px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 35px;
+            max-width: 450px;
+            line-height: 1.4;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 25px;
+        }
+
+        .stat-box {
+            text-align: left;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .stat-number {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-block;
+        }
+
+        .forum-content {
+            padding: 25px 20px;
+            flex: 1;
+            background: #f8fafc;
+        }
+
+        .search-container {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: #f8fafc;
+            border: 1px solid #3a3a3a;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        .search-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .recent-activity {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .clock-icon {
+            width: 22px;
+            height: 22px;
+            background: #555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .clock-icon::before {
+            content: '🕐';
+            font-size: 14px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            transition: all 0.2s;
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+            border-radius: 8px;
+            margin: 0 -10px;
+            padding: 15px 10px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b4513, #cd853f);
+            border: 2px solid #3a3a3a;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .activity-icon {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .activity-text {
+            color: #858585;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .bottom-nav {
+            background: #2d2d2d;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: #888;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .nav-item:hover {
+            color: #ccc;
+        }
+
+        .nav-item.active {
+            color: white;
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+            background: #555;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .nav-item.active .nav-icon {
+            background: #6366f1;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        .nav-item:hover .nav-icon {
+            background: #666;
+        }
+
+        .nav-item.active:hover .nav-icon {
+            background: #6366f1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .stats-container {
+                gap: 20px;
+            }
+            
+            .stat-number {
+                font-size: 18px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Polytoria Forum</h1>
+                <p class="hero-subtitle">Engage with the community and share your thoughts.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-label">Posts</div>
+                        <div class="stat-number">62,733</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Replies</div>
+                        <div class="stat-number">362,917</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="forum-content">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search Forum">
+            </div>
+
+            <div class="recent-activity">
+                <div class="section-title">
+                    <div class="clock-icon"></div>
+                    RECENT ACTIVITY
+                </div>
+                
+                <div class="activity-item">
+                    <div class="avatar"></div>
+                    <div class="activity-content">
+                        <span class="activity-icon"><img style="width: 20px;" src="JhI.gif" alt=""></span>
+                        <span class="activity-text">Polytoria is poorly optimized and ca...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item">
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span>Places</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span>Avatar</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span>Store</span>
+        </a>
+        <a href="#" class="nav-item active">
+            <span>More</span>
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const searchIcon = document.querySelector('.search-icon');
+            
+            searchInput.addEventListener('focus', function() {
+                this.style.borderColor = '#6366f1';
+                this.style.boxShadow = '0 0 0 3px rgba(99, 102, 241, 0.1)';
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                this.style.borderColor = '#3a3a3a';
+                this.style.boxShadow = 'none';
+            });
+
+            searchIcon.addEventListener('click', function() {
+                searchInput.focus();
+            });
+
+            // Menu button animation
+            const menuBtn = document.querySelector('.menu-btn');
+            menuBtn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+
+            // Navigation item clicks
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Activity item hover effects
+            const activityItems = document.querySelectorAll('.activity-item');
+            activityItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    console.log('Activity item clicked');
+                });
+            });
+
+            // Notification badge pulse animation
+            const badge = document.querySelector('.notification-badge');
+            setInterval(() => {
+                badge.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    badge.style.transform = 'scale(1)';
+                }, 200);
+            }, 4000);
+
+            // Header stats hover effects
+            const statItems = document.querySelectorAll('.stat-item');
+            statItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-1px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

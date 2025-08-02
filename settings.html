@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>settings</title>
+    		<link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.5.1/css/pro.min.css" integrity="sha512-1i7dK3GHk1bjzD2RXeyfuYU2iKVn7Pg+E3II6Av90xDi2NVQINdbnDIZsbcDj65BuLJX4hRcjjMiHFy0awY3cQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .header {
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00bcd4, #2196f3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .settings-container {
+            width: 100%;
+            background-color: #f8fafc;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            animation: slideIn 0.6s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .settings-section {
+            animation-fill-mode: backwards;
+        }
+
+        .settings-section:nth-child(2) { animation-delay: 0.1s; }
+        .settings-section:nth-child(3) { animation-delay: 0.2s; }
+        .settings-section:nth-child(4) { animation-delay: 0.3s; }
+        .settings-section:nth-child(5) { animation-delay: 0.4s; }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+            .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .info-item {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .vortex-display {
+            background: #8ccbf5;
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .vortex-amount {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .vortex-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .admin-badge {
+            background: #20b7a5;
+            color: white;
+            padding: 15px;
+            border-radius: 3px;
+            margin-top: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .admin-badge-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .admin-badge-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #666;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: transparent;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            color: #667eea;
+            background: white;
+            padding: 0 5px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            background: #969696;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 3px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #3273dc;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+
+        .change-password-form {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e1e5e9;
+        }
+
+        .change-password-form.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .navbar {
+          position: fixed;
+          bottom: 0;
+          width: 100%;
+          background-color: #ffffff;
+          display: flex;
+          justify-content: space-around;
+          height: 60px;
+          padding: 10px 0;
+        }
+
+        .nav-item {
+          color: #777;
+          text-align: center;
+          font-size: 12px;
+        }
+
+        .nav-item i {
+          font-size: 20px;
+          display: block;
+          margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+            color: #2196f3;
+        }
+
+        .avatar-item img {
+            width: 40px;
+            height: 40px;
+            display: block;
+            margin: 0 auto 4px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover img {
+            border-color: #2196f3;
+            transform: scale(1.1);
+        }
+
+        .nav-item.active img {
+            border-color: #2196f3;
+        }
+
+        .avatar img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 4px;
+            border: 2px solid #ddd;
+        }
+
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 5px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-content h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .user-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-section {
+                padding: 20px;
+            }
+
+            .navbar {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+    </style>
+</head>
+<body>
+        <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+            </a>
+            <div class="hamburger">
+<img style="width: 40px;" src="Plus.png" alt="">
+            </div>
+        </div>
+    </header>
+    <div class="main-content">
+        <div class="settings-container">
+
+            <!-- User Information Section -->
+            <div class="settings-section">
+                <div class="user-info-grid" id="userInfoGrid">
+
+                </div>
+                                <div class="user-grid">
+<div class="info-item">
+                    <div class="info-label">Votex Amount</div>
+                    <div class="info-value" id="vortexAmount">0</div>
+                </div>
+                </div>
+            </div>
+
+            <div class="settings-section" id="adminSection" style="display: none;">
+                <h2 class="section-title">Administrator Status</h2>
+                <div class="admin-badge">
+                    <div class="admin-badge-title">Administrator</div>
+                    <div class="admin-badge-desc">You have administrator privileges in Vortex</div>
+                </div>
+                <p style="color: #666; margin-bottom: 0px;">As an administrator, you have special access to management tools and exclusive features, contact Staff Team to enable administrator settings.</p>
+            </div>
+            <div class="settings-section">
+                <h2 class="section-title">Account Security</h2>
+                <p style="color: #666; margin-bottom: 25px;">Manage your account security settings and password, log out action does not affect your account and session.</p>
+                
+                <button class="btn" id="showChangePassword">Change Password</button>
+                <button class="btn btn-danger" id="logoutBtn">Logout</button>
+                
+                <div class="change-password-form" id="changePasswordForm">
+                    <h3 style="color: #333; margin-bottom: 15px;">Change Your Password</h3>
+                    <div class="input-group">
+                        <input type="password" id="currentPassword" placeholder=" " required>
+                        <label>Current Password</label>
+                        <div class="error-message" id="currentPasswordError"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="newPassword" placeholder=" " required>
+                        <label>New Password</label>
+                        <div class="error-message" id="newPasswordError"></div>
+                        <div class="success-message" id="newPasswordSuccess"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="confirmPassword" placeholder=" " required>
+                        <label>Confirm New Password</label>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                    <button class="btn" id="updatePassword">Update Password</button>
+                    <button class="btn btn-secondary" id="cancelPasswordChange">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="navbar">
+  <div onclick="location.href='home.html'" class="nav-item avatar-item">
+<i class="fad fa-home" style="font-size: 25px;"></i>
+    <span>Home</span>
+  </div>
+  <div class="nav-item avatar-item">
+<i class="fa-solid fa-chart-simple" style="font-size: 25px;"></i>
+    <span>Charts</span>
+  </div>
+  <div class="nav-item avatar">
+    <img src="https://www.roblox.com/headshot-thumbnail/image?userId=1&width=100&height=100&format=png" alt="Avatar">
+    <span></span>
+  </div>
+  <div class="nav-item avatar-item">
+<i class="fa-solid fa-user-group" style="font-size: 25px;"></i>
+    <span>Social</span>
+  </div>
+  <div class="nav-item avatar-item">
+   <i class="fa-solid fa-circle-user" style="font-size: 25px; color: #000;"></i>
+    <span style="color: #000;">More</span>
+  </div>
+</div>
+
+    <!-- Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="modal-content">
+            <h3>Confirm Logout</h3>
+            <p>Are you sure you want to logout? You will be redirected to the login page.</p>
+            <button class="btn btn-danger" id="confirmLogout">Yes, Logout</button>
+            <button class="btn btn-secondary" id="cancelLogout">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-database-compat.min.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDae34Sf4gvhj6DQVCBrlZHICd8BdRLylw",
+            authDomain: "vortexconnection-66fb0.firebaseapp.com",
+            databaseURL: "https://vortexconnection-66fb0-default-rtdb.firebaseio.com",
+            projectId: "vortexconnection-66fb0",
+            storageBucket: "vortexconnection-66fb0.appspot.com",
+            messagingSenderId: "907798638197",
+            appId: "1:907798638197:web:54b019d9e01971e9c0ee5a"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Global variables
+        let currentUser = null;
+
+        // DOM elements
+        const userInfoGrid = document.getElementById('userInfoGrid');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const vortexAmount = document.getElementById('vortexAmount');
+        const adminSection = document.getElementById('adminSection');
+
+        // Initialize the app
+        initializeApp();
+
+        async function initializeApp() {
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (!savedUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentUser = JSON.parse(savedUser);
+            displayUserInfo();
+            loadVortexAmount();
+            checkAdminStatus();
+
+            // Listen for session changes
+            database.ref(`users/${currentUser.key}/sessionActive`).on('value', (snapshot) => {
+                if (snapshot.val() === false && currentUser) {
+                    alert('You have been logged out because someone else logged into your account.');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'start.html';
+                }
+            });
+
+            // Listen for vortex changes
+            database.ref(`users/${currentUser.key}/vortex`).on('value', (snapshot) => {
+                const vortex = snapshot.val() || 0;
+                animateVortexChange(vortex);
+            });
+        }
+
+        function displayUserInfo() {
+            const adminStatus = currentUser.isAdmin ? 'Administrator' : 'Member';
+            userInfoGrid.innerHTML = `
+                <div class="info-item">
+                    <div class="info-label">User ID</div>
+                    <div class="info-value">${currentUser.id}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Username</div>
+                    <div class="info-value">${currentUser.username}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Account Type</div>
+                    <div class="info-value">${adminStatus}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Gender</div>
+                    <div class="info-value">${currentUser.gender || 'Not specified'}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Account Created</div>
+                    <div class="info-value">${new Date(currentUser.createdAt).toLocaleDateString()}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Last Login</div>
+                    <div class="info-value">${new Date(currentUser.lastLogin).toLocaleString()}</div>
+                </div>
+            `;
+        }
+
+        async function loadVortexAmount() {
+            try {
+                const snapshot = await database.ref(`users/${currentUser.key}/vortex`).once('value');
+                const vortex = snapshot.val() || 0;
+                vortexAmount.textContent = vortex.toLocaleString();
+            } catch (error) {
+                console.error('Error loading vortex:', error);
+                vortexAmount.textContent = '0';
+            }
+        }
+
+        function animateVortexChange(newAmount) {
+            const currentAmount = parseInt(vortexAmount.textContent.replace(/,/g, ''));
+            if (newAmount !== currentAmount) {
+                // Animate the number change
+                const difference = newAmount - currentAmount;
+                const steps = 20;
+                const stepAmount = difference / steps;
+                let step = 0;
+
+                const animation = setInterval(() => {
+                    step++;
+                    const displayAmount = Math.round(currentAmount + (stepAmount * step));
+                    vortexAmount.textContent = displayAmount.toLocaleString();
+                    
+                    if (step >= steps) {
+                        clearInterval(animation);
+                        vortexAmount.textContent = newAmount.toLocaleString();
+                    }
+                }, 50);
+            }
+        }
+
+        function checkAdminStatus() {
+            if (currentUser.isAdmin) {
+                adminSection.style.display = 'block';
+            }
+        }
+
+        // Password change functionality
+        document.getElementById('showChangePassword').addEventListener('click', () => {
+            const form = document.getElementById('changePasswordForm');
+            form.classList.toggle('active');
+        });
+
+        document.getElementById('cancelPasswordChange').addEventListener('click', () => {
+            const form = document.getElementById('changePasswordForm');
+            form.classList.remove('active');
+            clearPasswordForm();
+        });
+
+        document.getElementById('updatePassword').addEventListener('click', async () => {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            clearErrors(['currentPasswordError', 'newPasswordError', 'confirmPasswordError', 'newPasswordSuccess']);
+
+            // Validation
+            if (!currentPassword) {
+                showError('currentPasswordError', 'Please enter your current password');
+                return;
+            }
+
+            if (currentPassword !== currentUser.password) {
+                showError('currentPasswordError', 'Current password is incorrect');
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                showError('newPasswordError', 'Password cannot be less than 8 letters');
+                return;
+            }
+
+            if (newPassword.length > 20) {
+                showError('newPasswordError', 'Password cannot be more than 20 letters');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showError('confirmPasswordError', 'Passwords do not match');
+                return;
+            }
+
+            if (newPassword === currentPassword) {
+                showError('newPasswordError', 'New password must be different from current password');
+                return;
+            }
+
+            try {
+                // Update password in Firebase
+                await database.ref(`users/${currentUser.key}`).update({
+                    password: newPassword,
+                    passwordChanged: Date.now()
+                });
+
+                // Update local user data
+                currentUser.password = newPassword;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                // Show success message
+                showSuccess('newPasswordSuccess', 'Password updated successfully!');
+                
+                // Clear form after 2 seconds
+                setTimeout(() => {
+                    clearPasswordForm();
+                    document.getElementById('changePasswordForm').classList.remove('active');
+                }, 2000);
+
+            } catch (error) {
+                showError('newPasswordError', 'Failed to update password. Please try again.');
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            confirmationModal.style.display = 'flex';
+        });
+
+        document.getElementById('confirmLogout').addEventListener('click', async () => {
+            if (currentUser) {
+                await database.ref(`users/${currentUser.key}`).update({
+                    sessionActive: false,
+                    lastLogout: Date.now()
+                });
+            }
+            
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        });
+
+        document.getElementById('cancelLogout').addEventListener('click', () => {
+            confirmationModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        confirmationModal.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) {
+                confirmationModal.style.display = 'none';
+            }
+        });
+
+        // Real-time password validation
+        document.getElementById('newPassword').addEventListener('input', (e) => {
+            const password = e.target.value;
+            clearErrors(['newPasswordError']);
+            
+            if (password.length > 0 && password.length < 8) {
+                showError('newPasswordError', 'Password cannot be less than 8 letters');
+            } else if (password.length > 20) {
+                showError('newPasswordError', 'Password cannot be more than 20 letters');
+            }
+        });
+
+        document.getElementById('confirmPassword').addEventListener('input', (e) => {
+            const confirmPassword = e.target.value;
+            const newPassword = document.getElementById('newPassword').value;
+            clearErrors(['confirmPasswordError']);
+            
+            if (confirmPassword.length > 0 && confirmPassword !== newPassword) {
+                showError('confirmPasswordError', 'Passwords do not match');
+            }
+        });
+
+        // Utility functions
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.add('show');
+        }
+
+        function showSuccess(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.add('show');
+        }
+
+        function clearErrors(elementIds) {
+            elementIds.forEach(id => {
+                const element = document.getElementById(id);
+                element.textContent = '';
+                element.classList.remove('show');
+            });
+        }
+
+        function clearPasswordForm() {
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            clearErrors(['currentPasswordError', 'newPasswordError', 'confirmPasswordError', 'newPasswordSuccess']);
+        }
+
+        // Prevent going back if logged out
+        window.addEventListener('beforeunload', () => {
+            if (currentUser) {
+                database.ref(`users/${currentUser.key}`).update({
+                    lastSeen: Date.now()
+                });
+            }
+        });
+
+        // Add keyboard shortcut for quick logout (Ctrl+Shift+L)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'L') {
+                e.preventDefault();
+                document.getElementById('logoutBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>

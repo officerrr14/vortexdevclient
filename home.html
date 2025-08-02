@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home</title>
+    		<link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.5.1/css/pro.min.css" integrity="sha512-1i7dK3GHk1bjzD2RXeyfuYU2iKVn7Pg+E3II6Av90xDi2NVQINdbnDIZsbcDj65BuLJX4hRcjjMiHFy0awY3cQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00bcd4, #2196f3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2196f3;
+            border-radius: 2px;
+        }
+
+        .main-content {
+            margin: 20px;
+            padding: 30px 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .main-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #999;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background: #2196f3;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #1976d2;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 120px;
+            padding: 40px 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #2196f3;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #1976d2;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-center p {
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .discord-link {
+            color: #2196f3;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        .discord-link:hover {
+            color: #1976d2;
+        }
+
+        /* Social Icons */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+
+        .blog-icon::before {
+            content: '📄';
+            font-size: 16px;
+        }
+
+        .discord-icon::before {
+            content: '💬';
+            font-size: 16px;
+        }
+
+        .twitter-icon::before {
+            content: '🐦';
+            font-size: 16px;
+        }
+
+        .social-icon::before {
+            margin-right: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .main-title {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .trophy-icon {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        .navbar {
+          position: fixed;
+          bottom: 0;
+          width: 100%;
+          background-color: #ffffff;
+          display: flex;
+          justify-content: space-around;
+          height: 60px;
+          padding: 10px 0;
+        }
+
+        .nav-item {
+          color: #777;
+          text-align: center;
+          font-size: 12px;
+        }
+
+        .nav-item i {
+          font-size: 20px;
+          display: block;
+          margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+          color: white;
+        }
+
+        .avatar-item img {
+          width: 40px;
+          height: 40px;
+          display: block;
+          margin: 0 auto 4px;
+        }
+
+        .avatar img {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          display: block;
+          margin: 0 auto 4px;
+          border: 2px solid #ddd;
+        }
+
+        .badge-box {
+          padding: 30px;
+          border-radius: 7px;
+          color: transparent;
+                    font-style: transparent;
+          margin: 10px auto;
+          transition: all 0.5s ease;
+          opacity: 1;
+        }
+
+        .badge-box.hide {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+
+        .badge-img {
+          width: 100px;
+          height: 100px;
+        }
+
+        .badge-title {
+          font-size: 22px;
+          font-weight: bold;
+          font-style: transparent;
+          text-align: left;
+                    color: transparent;
+        }
+
+        .badge-desc {
+          color: transparent;
+          margin-bottom: 20px;
+                    font-style: transparent;
+        }
+
+        .claim-btn {
+               color: transparent;
+            color: white;
+            background-color: transparent;
+            padding: 10px 110px;
+            border: none;
+            border-radius: 3px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+
+        .claim-btn:active {
+          background: #209cee;
+        }
+
+        /* Notification Overlay */
+        .notification-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .notification-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .notification-badge {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        .notification-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .notification-desc {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .notification-btn {
+            background: linear-gradient(90deg, #0c89f7 0%, #0088ff 50%, #3aa3ff 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .notification-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(12, 137, 247, 0.3);
+        }
+
+        /* Vortex Animation */
+        .vortex-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: bold;
+            color: transparent;
+            z-index: 1001;
+            opacity: 0;
+            animation: vortexFloat 2s ease-in-out;
+        }
+
+        @keyframes vortexFloat {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1) translateY(-100px);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+            </a>
+            <div class="hamburger">
+<img style="width: 40px;" src="Plus.png" alt="">
+            </div>
+        </div>
+    </header>
+
+<div class="main-content">
+  <div id="badgeList"></div>
+</div>
+
+<!-- Admin Badge Notification Overlay -->
+<div class="notification-overlay" id="badgeNotification">
+    <div class="notification-content">
+        <img src="ShowcaseNew.png" class="notification-badge" alt="Admin Badge" />
+        <div class="notification-title">Administrator Badge</div>
+        <div class="notification-desc">Congratulations! You have been granted administrator privileges. This badge gives you special access and responsibilities within Vortex.</div>
+        <button class="notification-btn" id="acceptBadge">Accept Badge</button>
+    </div>
+</div>
+
+<!-- Vortex Notification Overlay -->
+<div class="notification-overlay" id="vortexNotification">
+    <div class="notification-content">
+   <img src="Plus.png" class="notification-badge" alt="Admin Badge" />
+        <div class="notification-title">Votex Received</div>
+        <div class="notification-desc" id="vortexMessage">You have received Vortex currency!</div>
+        <button class="notification-btn" id="acceptVortex">Collect Vortex</button>
+    </div>
+</div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<div class="navbar">
+  <div class="nav-item avatar-item">
+<i class="fad fa-home" style="font-size: 25px; color: #000;"></i>
+    <span style="color: #000">Home</span>
+  </div>
+  <div class="nav-item avatar-item">
+<i class="fa-solid fa-chart-simple" style="font-size: 25px;"></i>
+    <span>Charts</span>
+  </div>
+  <div class="nav-item avatar">
+    <img src="https://www.roblox.com/headshot-thumbnail/image?userId=1&width=100&height=100&format=png" alt="Avatar">
+    <span></span>
+  </div>
+  <div class="nav-item avatar-item">
+<i class="fa-solid fa-user-group" style="font-size: 25px;"></i>
+    <span>Social</span>
+  </div>
+  <div onclick="location.href='settings.html'" class="nav-item avatar-item">
+   <i class="fa-solid fa-circle-user" style="font-size: 25px;"></i>
+    <span>More</span>
+  </div>
+</div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDae34Sf4gvhj6DQVCBrlZHICd8BdRLylw",
+      authDomain: "vortexconnection-66fb0.firebaseapp.com",
+      databaseURL: "https://vortexconnection-66fb0-default-rtdb.firebaseio.com",
+      projectId: "vortexconnection-66fb0",
+      storageBucket: "vortexconnection-66fb0.appspot.com",
+      messagingSenderId: "907798638197",
+      appId: "1:907798638197:web:54b019d9e01971e9c0ee5a"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const badgeList = document.getElementById("badgeList");
+    
+    // Get current user
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    const currentUsername = currentUser.username;
+
+    // Listen for admin badges
+    if (currentUsername) {
+        db.ref("badges/" + currentUsername).on("value", (snapshot) => {
+            const data = snapshot.val();
+            if (data && data.badge === "admin") {
+                // Show badge notification overlay
+                document.getElementById('badgeNotification').style.display = 'flex';
+            }
+        });
+
+        // Listen for vortex notifications
+        db.ref("vortexNotifications/" + currentUsername).on("value", (snapshot) => {
+            const data = snapshot.val();
+            if (data && data.amount) {
+                // Show vortex notification
+                const vortexMessage = document.getElementById('vortexMessage');
+                vortexMessage.textContent = `You received ${data.amount} Votex, Your total is now ${data.totalVortex} Votex, it has been updated yet.`;
+                document.getElementById('vortexNotification').style.display = 'flex';
+            }
+        });
+    }
+
+    // Handle badge acceptance
+    document.getElementById('acceptBadge').addEventListener('click', function() {
+        // Hide notification
+        document.getElementById('badgeNotification').style.display = 'none';
+        
+        // Remove badge from pending and update user status
+        if (currentUsername) {
+            db.ref("badges/" + currentUsername).remove();
+            
+            // Update user as admin in their profile
+            if (currentUser.key) {
+                db.ref(`users/${currentUser.key}/isAdmin`).set(true);
+                
+                // Update local storage
+                currentUser.isAdmin = true;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+            
+            alert("Admin badge accepted, You are now an administrator.");
+        }
+    });
+
+    // Handle vortex acceptance
+    document.getElementById('acceptVortex').addEventListener('click', function() {
+        const data = JSON.parse(document.getElementById('vortexNotification').getAttribute('data-vortex') || '{}');
+        
+        // Show vortex animation
+        const vortexAnim = document.createElement('div');
+        vortexAnim.className = 'vortex-animation';
+        vortexAnim.textContent = `+${data.amount}`;
+        document.body.appendChild(vortexAnim);
+        
+        // Remove animation after completion
+        setTimeout(() => {
+            document.body.removeChild(vortexAnim);
+        }, 2000);
+        
+        // Hide notification
+        document.getElementById('vortexNotification').style.display = 'none';
+        
+        // Remove vortex notification from database
+        if (currentUsername) {
+            db.ref("vortexNotifications/" + currentUsername).remove();
+        }
+        
+        alert(`${data.amount} Votex added to your account`);
+    });
+
+    // Store vortex data for animation
+    db.ref("vortexNotifications/" + currentUsername).on("value", (snapshot) => {
+        const data = snapshot.val();
+        if (data && data.amount) {
+            document.getElementById('vortexNotification').setAttribute('data-vortex', JSON.stringify(data));
+        }
+    });
+
+    // Original badge list functionality (keeping for backward compatibility)
+    db.ref("badges").on("value", (snapshot) => {
+      badgeList.innerHTML = "";
+
+      snapshot.forEach((child) => {
+        const username = child.key;
+        const data = child.val();
+
+        if (data.badge === "admin" && username === currentUsername) {
+          const box = document.createElement("div");
+          box.className = "badge-box";
+
+          box.innerHTML = `
+            <div class="badge-title">Administrator</div>
+            <div class="badge-desc">${data.sentBy || 'An administrator'} has given you an administrator badge, that means you are administrator in Vortex now, please press the "Claim Badge" button to claim it, if you dont want the administrator, contact us on discord.</div>
+            <button class="claim-btn">Claim Badge</button>
+          `;
+
+          const claimBtn = box.querySelector(".claim-btn");
+          claimBtn.addEventListener("click", () => {
+            box.classList.add("hide");
+            setTimeout(() => {
+              box.remove();
+              db.ref("badges/" + username).remove();
+              
+              // Update user as admin
+              if (currentUser.key) {
+                db.ref(`users/${currentUser.key}/isAdmin`).set(true);
+                currentUser.isAdmin = true;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+              }
+              
+              alert("Admin badge granted! ✅");
+            }, 500);
+          });
+
+          badgeList.appendChild(box);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

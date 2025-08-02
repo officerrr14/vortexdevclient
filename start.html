@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-container {
+            position: relative;
+        }
+
+        .login-form, .register-form {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .login-form.active, .register-form.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .input-group label {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #666;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: transparent;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 15px;
+            font-size: 12px;
+            color: #667eea;
+            background: white;
+            padding: 0 5px;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .gender-option {
+            display: flex;
+            align-items: center;
+            height: 30px;
+            width: 70px;
+            gap: 8px;
+            border: none;
+            outline: none;
+            background-color: #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gender-option:hover {
+            transform: translateY(-2px);
+        }
+
+        .gender-option input[type="radio"] {
+  font-family: system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.1;
+  display: grid;
+  grid-template-columns: 1em auto;
+  gap: 0.5em;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+           background: linear-gradient(90deg, #0c89f7 0%, #0088ff 50%, #3aa3ff 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .switch-form a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .switch-form a:hover {
+            color: #764ba2;
+            text-shadow: 0 2px 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header {
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00bcd4, #2196f3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2196f3;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+  <div style="text-align: center;">
+     <img style="width: 270px; text-align: center; margin-bottom: 145px; align-items: center; margin-top: 15px;" src="official-black.png" alt="">
+  </div>
+        <div class="form-container" id="authContainer">
+            <div class="login-form active" id="loginForm">
+                <h2>Sign Up</h2>
+                <form id="loginFormElement">
+                    <div class="input-group">
+                        <input type="text" id="loginUsername" placeholder=" " required>
+                        <label>Username/ID</label>
+                        <div class="error-message" id="loginUsernameError"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="loginPassword" placeholder=" " required>
+                        <label>Password</label>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn">Sign In</button>
+                </form>
+                <div class="switch-form">
+                    Don't have an account? <a href="#" id="showRegister">Create Account</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="register-form" id="registerForm">
+                <h2>Create Account</h2>
+                <form id="registerFormElement">
+                    <div class="input-group">
+                        <input type="text" id="registerUsername" placeholder="" required>
+                        <label>Username</label>
+                        <div class="error-message" id="registerUsernameError"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="registerPassword" placeholder=" " required>
+                        <label>Password</label>
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+                    <div class="input-group">
+                        <label style="position: static; color: #666; margin-bottom: 10px; display: block;">Gender (Optional)</label>
+                        <div class="gender-options">
+                            <div class="gender-option">
+                                <input type="radio" id="male" name="gender" value="male">
+                            </div>
+                            <div class="gender-option">
+                                <input type="radio" id="female" name="gender" value="female">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+                <div class="switch-form">
+                    Already have an account? <a href="#" id="showLogin">Login</a>
+                </div>
+                         
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Creating your account...</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-database-compat.min.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDae34Sf4gvhj6DQVCBrlZHICd8BdRLylw",
+            authDomain: "vortexconnection-66fb0.firebaseapp.com",
+            databaseURL: "https://vortexconnection-66fb0-default-rtdb.firebaseio.com",
+            projectId: "vortexconnection-66fb0",
+            storageBucket: "vortexconnection-66fb0.appspot.com",
+            messagingSenderId: "907798638197",
+            appId: "1:907798638197:web:54b019d9e01971e9c0ee5a"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Global variables
+        let currentUser = null;
+        let nextUserId = 1;
+
+        // DOM elements
+        const authContainer = document.getElementById('authContainer');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Initialize the app
+        initializeApp();
+
+        async function initializeApp() {
+            // Check if user is logged in and redirect to home
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                window.location.href = 'home.html';
+                return;
+            }
+
+            // Get next user ID
+            const snapshot = await database.ref('users').once('value');
+            const users = snapshot.val();
+            if (users) {
+                const ids = Object.keys(users).map(key => parseInt(users[key].id));
+                nextUserId = Math.max(...ids) + 1;
+            }
+        }
+
+        // Form switching
+        document.getElementById('showRegister').addEventListener('click', (e) => {
+            e.preventDefault();
+            switchToRegister();
+        });
+
+        document.getElementById('showLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            switchToLogin();
+        });
+
+        function switchToRegister() {
+            loginForm.classList.remove('active');
+            registerForm.classList.add('active');
+        }
+
+        function switchToLogin() {
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+        }
+
+        // Login functionality
+        document.getElementById('loginFormElement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            clearErrors(['loginUsernameError', 'loginPasswordError']);
+
+            if (!username || !password) {
+                showError('loginUsernameError', 'Please fill in all fields');
+                return;
+            }
+
+            try {
+                const snapshot = await database.ref('users').once('value');
+                const users = snapshot.val();
+                
+                if (!users) {
+                    showError('loginUsernameError', 'No users found');
+                    return;
+                }
+
+                let foundUser = null;
+                for (let key in users) {
+                    const user = users[key];
+                    if ((user.username === username || user.id.toString() === username) && user.password === password) {
+                        foundUser = { ...user, key };
+                        break;
+                    }
+                }
+
+                if (!foundUser) {
+                    showError('loginUsernameError', 'Invalid username/ID or password');
+                    return;
+                }
+
+                // Update last login and logout other sessions
+                await database.ref(`users/${foundUser.key}`).update({
+                    lastLogin: Date.now(),
+                    sessionActive: true
+                });
+
+                // Save user data and redirect to home
+                localStorage.setItem('currentUser', JSON.stringify(foundUser));
+                window.location.href = 'home.html';
+
+            } catch (error) {
+                showError('loginUsernameError', 'Login failed. Please try again.');
+            }
+        });
+
+        // Register functionality
+        document.getElementById('registerFormElement').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
+
+            clearErrors(['registerUsernameError', 'registerPasswordError']);
+
+            // Validation
+            if (username.length < 6) {
+                showError('registerUsernameError', 'Username cannot be less than 6 letters');
+                return;
+            }
+            if (username.length > 20) {
+                showError('registerUsernameError', 'Username cannot be more than 20 letters');
+                return;
+            }
+            if (password.length < 8) {
+                showError('registerPasswordError', 'Password cannot be less than 8 letters');
+                return;
+            }
+            if (password.length > 20) {
+                showError('registerPasswordError', 'Password cannot be more than 20 letters');
+                return;
+            }
+
+            try {
+                // Check if username already exists
+                const snapshot = await database.ref('users').once('value');
+                const users = snapshot.val();
+                
+                if (users) {
+                    for (let key in users) {
+                        if (users[key].username === username) {
+                            showError('registerUsernameError', 'Username already exists');
+                            return;
+                        }
+                    }
+                }
+
+                // Show loading overlay
+                showLoading();
+
+                // Wait 5 seconds for the shadow effect
+                setTimeout(async () => {
+                    const newUser = {
+                        id: nextUserId,
+                        username: username,
+                        password: password,
+                        gender: gender,
+                        vortex: 0, // Initialize Vortex currency to 0
+                        createdAt: Date.now(),
+                        lastLogin: Date.now(),
+                        sessionActive: true
+                    };
+
+                    // Save to Firebase
+                    const newUserRef = await database.ref('users').push(newUser);
+                    newUser.key = newUserRef.key;
+                    
+                    // Save user data and redirect to home
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    
+                    nextUserId++;
+                    hideLoading();
+                    window.location.href = 'home.html';
+                }, 5000);
+
+            } catch (error) {
+                hideLoading();
+                showError('registerUsernameError', 'Registration failed. Please try again.');
+            }
+        });
+
+        // Utility functions
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.add('show');
+        }
+
+        function clearErrors(elementIds) {
+            elementIds.forEach(id => {
+                const element = document.getElementById(id);
+                element.textContent = '';
+                element.classList.remove('show');
+            });
+        }
+
+        function showLoading() {
+            loadingOverlay.style.display = 'flex';
+        }
+
+        function hideLoading() {
+            loadingOverlay.style.display = 'none';
+        }
+
+        // Real-time validation
+        document.getElementById('registerUsername').addEventListener('input', (e) => {
+            const username = e.target.value.trim();
+            clearErrors(['registerUsernameError']);
+            
+            if (username.length > 0 && username.length < 6) {
+                showError('registerUsernameError', 'Username cannot be less than 6 letters');
+            } else if (username.length > 20) {
+                showError('registerUsernameError', 'Username cannot be more than 20 letters');
+            }
+        });
+
+        document.getElementById('registerPassword').addEventListener('input', (e) => {
+            const password = e.target.value;
+            clearErrors(['registerPasswordError']);
+            
+            if (password.length > 0 && password.length < 8) {
+                showError('registerPasswordError', 'Password cannot be less than 8 letters');
+            } else if (password.length > 20) {
+                showError('registerPasswordError', 'Password cannot be more than 20 letters');
+            }
+        });
+    </script>
+</body>
+</html>
